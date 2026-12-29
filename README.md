@@ -52,7 +52,7 @@ The training/evaluation code was run with PyTorch on CUDA. CPU execution is poss
 - `configs/gbuffer/`, `configs/gbuffer_init/`: G-buffer reference runners.
 - `configs/final_v2/`: single final-evaluation runner and summary script.
 - `configs/efficiency/`: efficiency measurement script.
-- `diagnostics/`: correction-space, rank, and LOSO diagnostic scripts and result JSON.
+- `diagnostics/`: correction-space, rank, LOSO, and linear-domain observability diagnostic scripts and result JSON.
 - `data_generation/`: Mitsuba 3 data-generation/validation scripts and configs.
 - `results/`: reference reports and summary JSON from the final runs.
 - `tests/`: lightweight unit tests.
@@ -93,6 +93,18 @@ The runners compute the project root relative to their own location. Place this 
 - Efficiency: `python configs/efficiency/run_efficiency.py`
 
 The final-evaluation runner and the data-audit scripts are intentionally strict about the reserved final split. Do not use the final test split for model selection or tuning.
+
+## Observability diagnostic
+
+The linear-domain observability study in the paper is a development-split diagnostic. It is not part of the final A-120+delta method and does not use `dataset_final_v2/test`.
+
+```bash
+python diagnostics/low_frequency_observability_linear.py
+python diagnostics/llo_pilot.py
+python diagnostics/llo_loso_pilot.py
+```
+
+These scripts require the development test split and the corresponding A-120/LOSO checkpoints. The diagnostic outputs are in the `diagnostics/*json` files; `diagnostics/RNIP_THEORY_REPORT.md` summarizes the theory and the pilot.
 
 ## Reference results
 
