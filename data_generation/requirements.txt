@@ -1,0 +1,5 @@
+mitsuba==3.10.0
+numpy>=2.0
+PyYAML>=6.0
+Pillow>=10.0
+OpenEXR>=3.5

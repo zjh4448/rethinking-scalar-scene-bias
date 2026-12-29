@@ -1,0 +1,22 @@
+# Data and outputs are not part of the code archive.
+dataset/
+dataset_final/
+dataset_final_v2/
+output_n2n/
+data_generation/assets/
+data_generation/smoke/
+data_generation/smoke_512/
+data_generation/final_test_logs/
+data_generation/final_test_v2_logs/
+*.pth
+*.pt
+*.ckpt
+*.log
+*.exr
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+*.zip

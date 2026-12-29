@@ -1,0 +1,83 @@
+variant: cuda_ad_rgb
+resolution: 512
+spp:
+  input: 4
+  target: 32
+  ground_truth: 4096
+seeds:
+  input: 1000
+  target: 2000
+  ground_truth: 3000
+aovs: albedo:albedo,normals:sh_normal,depth:depth
+scenes:
+  cornell-box:
+    xml: assets/cornell-box/cornell-box/scene_v3.xml
+    license: CC0
+  kitchen:
+    xml: assets/kitchen/kitchen/scene_v3.xml
+    license: CC BY 3.0
+  living-room:
+    xml: assets/living-room/living-room/scene_v3.xml
+    license: CC BY 3.0
+  bathroom:
+    xml: assets/bathroom/bathroom/scene_v3.xml
+    license: CC0
+dataset:
+  # A fresh final-test-only split generated after the original
+  # dataset_final/test was found to have been used prematurely.  The train and
+  # val counts are zero and are not generated; use the original dataset for
+  # training/validation.
+  output_dir: ../dataset_final_v2
+  resolution: 512
+  scenes:
+  - cornell-box
+  - kitchen
+  - living-room
+  - bathroom
+  splits:
+    train: 0
+    val: 0
+    test: 10
+  test_spps:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  - 64
+  seeds:
+    cornell-box:
+      # New test seed family (mod 100000 = 0), disjoint from the original
+      # train/val/test families and from the contaminated dataset_final split.
+      train: 1160000
+      val: 1260000
+      test: 1600000
+    kitchen:
+      train: 2160000
+      val: 2260000
+      test: 2600000
+    living-room:
+      train: 3160000
+      val: 3260000
+      test: 3600000
+    bathroom:
+      train: 4160000
+      val: 4260000
+      test: 4600000
+  camera:
+    position_jitter_fraction: 0.02
+    target_jitter_fraction: 0.04
+    fov_jitter_fraction: 0.1
+    brightness_min_mean: 0.002
+    max_attempts: 20
+  light:
+    global_intensity:
+    - 0.75
+    - 1.25
+    per_emitter_intensity:
+    - 0.85
+    - 1.15
+    color_temperature:
+    - 0.94
+    - 1.06

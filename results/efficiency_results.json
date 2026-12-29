@@ -1,0 +1,173 @@
+{
+  "protocol": {
+    "input": "512x512, 4 spp, development split view",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "training_time_note": "wall-clock from log file creation to last write; seeds 43/44 ran under four-worker parallel training"
+  },
+  "params": {
+    "A_120_base": 90686,
+    "delta_head": 21651,
+    "SceneBias": 5857,
+    "G_buffer_model": 91197
+  },
+  "inference": {
+    "A_120_base": {
+      "mean_ms": 12.206500334739685,
+      "median_ms": 12.231023788452148,
+      "std_ms": 0.37733355238758814,
+      "min_ms": 11.491328239440918,
+      "max_ms": 13.67142391204834,
+      "runs": 200
+    },
+    "delta_head_only": {
+      "mean_ms": 3.347188161611557,
+      "median_ms": 3.4528640508651733,
+      "std_ms": 0.33961708585238043,
+      "min_ms": 2.91430401802063,
+      "max_ms": 4.033184051513672,
+      "runs": 200
+    },
+    "A_120_plus_delta": {
+      "mean_ms": 15.752428183555603,
+      "median_ms": 15.777791976928711,
+      "std_ms": 0.3231563738235844,
+      "min_ms": 15.151103973388672,
+      "max_ms": 16.674816131591797,
+      "runs": 200
+    },
+    "A_120_plus_SceneBias": {
+      "mean_ms": 13.46350706100464,
+      "median_ms": 13.394271850585938,
+      "std_ms": 0.30300643902780816,
+      "min_ms": 12.844032287597656,
+      "max_ms": 15.112992286682129,
+      "runs": 200
+    },
+    "G_buffer_model": {
+      "mean_ms": 12.605403537750243,
+      "median_ms": 12.548096179962158,
+      "std_ms": 0.2900180115121174,
+      "min_ms": 12.030976295471191,
+      "max_ms": 14.209695816040039,
+      "runs": 200
+    }
+  },
+  "peak_memory_mb": {
+    "A_120_base": 273.88134765625,
+    "delta_head_only": 213.53271484375,
+    "A_120_plus_delta": 346.4658203125,
+    "A_120_plus_SceneBias": 273.92919921875,
+    "G_buffer_model": 274.40673828125
+  },
+  "training_time_hours": {
+    "A_120_120epochs": [
+      {
+        "run": "A_120_bathroom_seed43",
+        "hours": 0.7880585252576404
+      },
+      {
+        "run": "A_120_bathroom_seed44",
+        "hours": 0.7879814335372712
+      },
+      {
+        "run": "A_120_cornell_seed43",
+        "hours": 3.318780385984315
+      },
+      {
+        "run": "A_120_cornell_seed44",
+        "hours": 3.3187714715136423
+      },
+      {
+        "run": "A_120_kitchen_seed43",
+        "hours": 1.3280866896443897
+      },
+      {
+        "run": "A_120_kitchen_seed44",
+        "hours": 1.3280869672695796
+      },
+      {
+        "run": "A_120_living-room_seed43",
+        "hours": 1.3437304237816068
+      },
+      {
+        "run": "A_120_living-room_seed44",
+        "hours": 1.3437216152747473
+      }
+    ],
+    "delta_30epochs": [
+      {
+        "run": "delta_L1_bathroom_seed43",
+        "hours": 0.10735941542519463
+      },
+      {
+        "run": "delta_L1_bathroom_seed44",
+        "hours": 0.10741165141264597
+      },
+      {
+        "run": "delta_L1_cornell_seed43",
+        "hours": 0.870993983414438
+      },
+      {
+        "run": "delta_L1_cornell_seed44",
+        "hours": 0.8710519416464699
+      },
+      {
+        "run": "delta_L1_kitchen_seed43",
+        "hours": 0.33928178052107494
+      },
+      {
+        "run": "delta_L1_kitchen_seed44",
+        "hours": 0.33929081360499064
+      },
+      {
+        "run": "delta_L1_living-room_seed43",
+        "hours": 0.565565433965789
+      },
+      {
+        "run": "delta_L1_living-room_seed44",
+        "hours": 0.565552224583096
+      }
+    ],
+    "G_buffer_120epochs": [
+      {
+        "run": "A_120_gbuffer_bathroom",
+        "hours": 5.200881652302212
+      },
+      {
+        "run": "A_120_gbuffer_cornell",
+        "hours": 5.557199283175998
+      },
+      {
+        "run": "A_120_gbuffer_kitchen",
+        "hours": 5.142431564132372
+      },
+      {
+        "run": "A_120_gbuffer_living-room",
+        "hours": 4.949723298814561
+      }
+    ]
+  },
+  "external_baseline_timing": {
+    "bilateral": {
+      "mean_filter_ms": 17.113210003299173,
+      "per_scene_ms": {
+        "cornell-box": 19.251779990736395,
+        "kitchen": 13.675290014361963,
+        "living-room": 17.80064999475144,
+        "bathroom": 17.725120013346896
+      }
+    },
+    "oidn": {
+      "mean_filter_ms": 135.5676375082112,
+      "per_scene_ms": {
+        "cornell-box": 137.04997000750154,
+        "kitchen": 134.69571000896394,
+        "living-room": 133.40306000318378,
+        "bathroom": 137.1218100131955
+      }
+    },
+    "oidn_setup_ms": 34.99850002117455,
+    "note": "recorded in the single final-v2 run; same 4 spp, 512x512 RGB-only inputs"
+  }
+}

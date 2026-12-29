@@ -1,0 +1,19 @@
+{
+  "new_split": "<project-root>\\dataset_final_v2\\test",
+  "v2_test_seeds": {
+    "cornell-box": 1600000,
+    "kitchen": 2600000,
+    "living-room": 3600000,
+    "bathroom": 4600000
+  },
+  "view_counts": {
+    "cornell-box": 10,
+    "kitchen": 10,
+    "living-room": 10,
+    "bathroom": 10
+  },
+  "old_seed_collisions": [],
+  "duplicate_cameras": [],
+  "duplicate_lights": [],
+  "errors": []
+}
